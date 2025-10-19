@@ -1,0 +1,152 @@
+﻿
+<div class="container">
+    <div class="filter-container">
+        <br />
+        <form method="get" action="/Home/Laptop" class="filter-form">
+            <div class="form-group">
+                <label for="searchModel" class="form-label">Model:</label>
+                <input type="text" id="searchModel" name="searchModel" value="@ViewData["SearchModel"]" class="form-input" placeholder="Model girin" />
+            </div>
+            <div class="form-group">
+                <label for="searchHafiza" class="form-label">Ekran Kartı:</label>
+                <input type="text" id="searchEkrankarti" name="searchEkrankarti" value="@ViewData["SearchEkrankarti"]" class="form-input" placeholder="Ekrankartı girin" />
+            </div>
+            <div class="form-group">
+                <label for="searchRenk" class="form-label">İşlemci:</label>
+                <input type="text" id="searchislemci" name="searchislemci" value="@ViewData["SearchIslemci"]" class="form-input" placeholder="islemci türü girin" />
+            </div>
+
+            <!-- Sıralama Seçeneği -->
+            <div class="form-group">
+                <p><strong>Sıralama:</strong></p>
+                <select id="sortOrder" name="sortOrder" class="form-input">
+                    <option value="">Seçiniz</option>
+                    <option value="asc" id="ascOption">Düşük Fiyat -> Yüksek Fiyat</option>
+                    <option value="desc" id="descOption">Yüksek Fiyat -> Düşük Fiyat</option>
+                </select>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        var sortOrder = '@ViewData["SortOrder"]'; // Razor ile değeri al
+                        if (sortOrder === 'asc') {
+                            document.getElementById('ascOption').selected = true;
+                        } else if (sortOrder === 'desc') {
+                            document.getElementById('descOption').selected = true;
+                        }
+                    });
+                </script>
+
+            </div>
+
+            <button type="submit" class="submit-btn">Filtrele</button>
+        </form>
+    </div>
+</div>
+    <!-- Ürünler -->
+    <div class="urun-listesi">
+        @foreach (var urun2 in Model)
+        {
+            <div class="urun-item">
+                <div class="urun-gorsel">
+                    <img src="@urun2.Urungorsel" alt="Ürün Görseli">
+
+                    <!-- İndirim / Zam İşareti -->
+                    @if (urun2.Eskifiyat > urun2.Yenifiyat)
+                    {
+                        if (urun2.Eskifiyat != 0) // EskiFiyat sıfır değilse bölme işlemi yap
+                        {
+                            decimal discountPercentage = ((decimal)(urun2.Eskifiyat - urun2.Yenifiyat) / (decimal)urun2.Eskifiyat) * 100;
+                            <div class="price-change-icon discount">
+                                <i class="fa fa-arrow-down" style="color: green;"></i>
+                                <span>@discountPercentage.ToString("0.##")% indirim</span>
+                            </div>
+                        }
+                        else
+                        {
+                            // EskiFiyat sıfır olduğunda yapılacak işlem (örneğin, indirim yok)
+                            <div class="price-change-icon discount">
+                                <i class="fa fa-arrow-down" style="color: green;"></i>
+                                <span>Fiyat indirimi hesaplanamaz (Eski fiyat sıfır)</span>
+                            </div>
+                        }
+                    }
+                    else if (urun2.Eskifiyat < urun2.Yenifiyat)
+                    {
+                        if (urun2.Eskifiyat != 0) // EskiFiyat sıfır değilse bölme işlemi yap
+                        {
+                            decimal priceIncreasePercentage = ((decimal)(urun2.Yenifiyat - urun2.Eskifiyat) / (decimal)urun2.Eskifiyat) * 100;
+                            <div class="price-change-icon price-increase">
+                                <i class="fa fa-arrow-up" style="color: red;"></i>
+                                <span>@priceIncreasePercentage.ToString("0.##")% artış</span>
+                            </div>
+                        }
+                    }
+                </div>
+                <div class="urun-detay">
+                    <h4>@urun2.Marka - @urun2.Model</h4>
+                    <p>
+                        <strong>Fiyat:</strong>
+                        <span class="old-price" style="text-decoration: line-through;">@urun2.Eskifiyat TL</span>
+                        <span>@urun2.Yenifiyat TL</span>
+                    </p>
+                    <p><strong>Marka :</strong>@urun2.Marka</p>
+                    <p><strong>Model :</strong>@urun2.Model</p>
+                    <p><strong>İşlemci :</strong>@urun2.islemciModeli</p>
+                    <p><strong>Ekran Kartı :</strong>@urun2.EkranKarti</p>
+                    <p><strong>Ekran :</strong>@urun2.EkranEbat</p>
+                    <p><strong>Satıcı:</strong> @urun2.Satici</p>
+                    <p class="kampanya">&#33; @urun2.Kampanya</p>
+
+                </div>
+            <a href="@urun2.Urunurl" class="linke-git" target="_blank">
+                @{
+                    string imageUrl = string.Empty;
+
+                    if (urun2.Urunurl.StartsWith("https://www.trendyol.com"))
+                    {
+                        imageUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Trendyol_online.png/1200px-Trendyol_online.png";
+                    }
+                    else if (urun2.Urunurl.StartsWith("https://www.hepsiburada.com"))
+                    {
+                        imageUrl = "https://uxistanbul.org/wp-content/uploads/2022/02/hepsiburada-ideasoft-logo.png";
+                    }
+                    else
+                    {
+                        // Varsayılan bir görsel kullanılabilir
+                        imageUrl = "https://via.placeholder.com/150";
+                    }
+                }
+                <img src="@imageUrl" alt="Ürün Linki">
+            </a>
+                <p class="guncelleme-tarihi">Son Güncelleme: @urun2.GuncellemeTarihi</p>
+                <p class="guncelleme-tarihi2">Acelete Et! @urun2.Dikkat</p>
+            </div>
+        }
+    </div>
+
+     <!-- Sayfalama -->
+         <div class="pagination">
+            @if (ViewBag.CurrentPage > 1)
+            {
+                 <a href="/Home/Laptop?page=@(ViewBag.CurrentPage - 1)" class="prev">Önceki</a>
+            }
+
+            @{
+                // Sayfa numaralarını gruplamak için başlangıç ve bitiş değerlerini belirle
+                int pageGroupSize = 7; // Bir gruptaki maksimum sayfa sayısı
+                int currentGroup = (ViewBag.CurrentPage - 1) / pageGroupSize; // Geçerli grubun numarasını hesapla
+                int startPage = currentGroup * pageGroupSize + 1; // Grubun başlangıç sayfası
+                int endPage = Math.Min(startPage + pageGroupSize - 1, ViewBag.TotalPages); // Grubun bitiş sayfası
+            }
+
+            @for (var i = startPage; i <= endPage; i++)
+            {
+                <a href="/Home/Laptop?page=@i" class="page-number @((i == ViewBag.CurrentPage) ? "active" : "")">@i</a>
+            }
+
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+        <a href="/Home/Laptop?page=@(ViewBag.CurrentPage + 1)" class="next">Sonraki</a>
+            }
+        </div>
+

@@ -1,0 +1,28 @@
+# Web Scraping ve Veri Toplama
+selenium==4.15.0
+webdriver-manager==4.0.1
+
+# Veritabanı Bağlantısı
+pyodbc==5.1.0
+
+# Veri İşleme ve Analiz
+pandas==2.1.0
+numpy==1.24.3
+
+# Zaman Serisi Analizi ve Tahmin
+statsmodels==0.14.0
+scipy==1.11.3
+
+# Görselleştirme
+matplotlib==3.7.2
+seaborn==0.12.2
+
+# Yardımcı Kütüphaneler
+python-dateutil==2.8.2
+requests==2.31.0
+beautifulsoup4==4.12.2
+
+# Jupyter Notebook (Opsiyonel)
+jupyter==1.0.0
+notebook==7.0.6
+

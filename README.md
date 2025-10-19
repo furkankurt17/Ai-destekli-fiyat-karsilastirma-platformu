@@ -1,0 +1,241 @@
+# 🛍️ E-Ticaret Fiyat Karşılaştırma ve Tahmin Sistemi
+
+Bu proje, Türkiye'nin önde gelen e-ticaret sitelerinden (HepsiBurada, Trendyol, n11) ürün verilerini toplayarak fiyat karşılaştırması yapan ve gelecekteki fiyat değişimlerini tahmin eden kapsamlı bir sistemdir.
+
+## 📋 İçindekiler
+
+- [Özellikler](#-özellikler)
+- [Proje Yapısı](#-proje-yapısı)
+- [Kurulum](#-kurulum)
+- [Kullanım](#-kullanım)
+- [Teknolojiler](#-teknolojiler)
+- [Ekran Görüntüleri](#-ekran-görüntüleri)
+- [Lisans](#-lisans)
+
+## ✨ Özellikler
+
+### 🕷️ Web Scraping
+- **Otomatik Veri Toplama**: Selenium WebDriver kullanarak e-ticaret sitelerinden ürün bilgilerini otomatik olarak çeker
+- **Çoklu Site Desteği**: HepsiBurada, Trendyol ve n11 platformlarından veri toplama
+- **Kategori Bazlı**: Telefon, Laptop, Tablet gibi farklı kategorilerde ürün tarama
+- **Detaylı Bilgi**: Marka, model, fiyat, renk, hafıza, stok durumu gibi detaylı ürün bilgileri
+
+### 💻 Web Uygulaması
+- **ASP.NET Core MVC**: Modern ve responsive web arayüzü
+- **Fiyat Karşılaştırma**: Aynı ürünün farklı sitelerdeki fiyatlarını karşılaştırma
+- **Gelişmiş Filtreleme**: Marka, model, hafıza, renk gibi kriterlere göre filtreleme
+- **Sıralama**: Fiyata, tarihe göre sıralama
+- **Sayfalama**: Büyük veri setleri için sayfalama desteği
+
+### 📊 Fiyat Tahmini
+- **ARIMA Modeli**: Zaman serisi analizi ile fiyat tahmini
+- **Grafiksel Görselleştirme**: Geçmiş ve tahmin edilen fiyatları görselleştirme
+- **Otomatik Güncelleme**: Güncel fiyat verileriyle model eğitimi
+
+### 🗄️ Veritabanı
+- **SQL Server**: Güvenli ve ölçeklenebilir veri saklama
+- **Fiyat Geçmişi**: Ürün fiyatlarının zaman içindeki değişimini takip etme
+- **İlişkisel Yapı**: Normalize edilmiş veritabanı tasarımı
+
+## 📁 Proje Yapısı
+
+```
+PriceComparisonSystem/
+│
+├── WebScraping/              # Veri toplama scriptleri
+│   ├── HepsiBurada/         # HepsiBurada scraping
+│   ├── Trendyol/            # Trendyol scraping
+│   └── N11/                 # n11 scraping
+│
+├── WebApplication/           # ASP.NET Core MVC uygulaması
+│   ├── Controllers/         # Controller sınıfları
+│   ├── Models/              # Veri modelleri
+│   ├── Views/               # Razor view'ları
+│   ├── wwwroot/             # Statik dosyalar
+│   └── Program.cs           # Uygulama giriş noktası
+│
+├── PricePrediction/          # Fiyat tahmini modelleri
+│   ├── main.py             # Ana tahmin scripti
+│   ├── model_egit.py       # Model eğitimi
+│   ├── tahmin_yap.py       # Tahmin yapma
+│   ├── veri_isleme.py      # Veri işleme
+│   └── grafik_ciz.py       # Grafik oluşturma
+│
+├── Database/                # Veritabanı dosyaları
+│   └── create_database.sql # Veritabanı şeması
+│
+└── Documentation/           # Dokümantasyon
+    └── UI_Design/          # UI tasarım görselleri
+```
+
+## 🚀 Kurulum
+
+### Gereksinimler
+
+#### Python (Web Scraping & Fiyat Tahmini)
+- Python 3.8+
+- Gerekli paketler:
+```bash
+pip install selenium pandas numpy matplotlib statsmodels scipy pyodbc
+```
+
+#### .NET (Web Uygulaması)
+- .NET 6.0 SDK
+- Visual Studio 2022 veya Visual Studio Code
+
+#### Veritabanı
+- SQL Server 2019 veya üzeri
+- SQL Server Management Studio (SSMS)
+
+### Adımlar
+
+1. **Repository'yi klonlayın**
+```bash
+git clone https://github.com/kullaniciadi/PriceComparisonSystem.git
+cd PriceComparisonSystem
+```
+
+2. **Veritabanını oluşturun**
+- SQL Server Management Studio'yu açın
+- `Database/create_database.sql` dosyasını çalıştırın
+
+3. **Python bağımlılıklarını yükleyin**
+```bash
+pip install -r requirements.txt
+```
+
+4. **ChromeDriver'ı yükleyin**
+- ChromeDriver'ı [buradan](https://chromedriver.chromium.org/) indirin
+- WebScraping klasörlerine yerleştirin
+
+5. **Web uygulamasını çalıştırın**
+```bash
+cd WebApplication
+dotnet restore
+dotnet run
+```
+
+## 💡 Kullanım
+
+### Web Scraping
+
+#### HepsiBurada'dan veri çekme
+```bash
+cd WebScraping/HepsiBurada
+python hepsiBurada.py
+```
+
+#### Trendyol'dan veri çekme
+```bash
+cd WebScraping/Trendyol
+python trendyolLaptop.py
+```
+
+### Fiyat Tahmini
+
+```bash
+cd PricePrediction
+python main.py
+```
+
+### Web Uygulaması
+
+1. Uygulamayı başlatın: `dotnet run`
+2. Tarayıcıda açın: `https://localhost:5001`
+3. Kategorilerden birini seçin (iPhone, Android, Laptop, Tablet)
+4. İstediğiniz filtreleri uygulayın
+5. Ürünleri karşılaştırın
+
+## 🛠️ Teknolojiler
+
+### Backend
+- **ASP.NET Core 6.0**: Web framework
+- **SQL Server**: Veritabanı
+- **Python 3.8+**: Veri toplama ve analiz
+
+### Frontend
+- **Razor Pages**: View engine
+- **Bootstrap 5**: CSS framework
+- **JavaScript**: İnteraktivite
+
+### Veri Toplama
+- **Selenium WebDriver**: Web scraping
+- **ChromeDriver**: Tarayıcı otomasyonu
+
+### Veri Analizi
+- **Pandas**: Veri işleme
+- **NumPy**: Sayısal hesaplamalar
+- **Statsmodels**: ARIMA modeli
+- **Matplotlib**: Grafik oluşturma
+
+## 📸 Ekran Görüntüleri
+
+UI tasarım görselleri için `Documentation/UI_Design/` klasörüne bakın.
+
+### Ana Sayfa
+- Ürün listesi ve filtreleme seçenekleri
+- Fiyat karşılaştırması
+
+### Ürün Detay
+- Detaylı ürün bilgileri
+- Farklı sitelerdeki fiyatlar
+- Stok durumu
+
+### Fiyat Tahmini
+- Geçmiş fiyat grafiği
+- Tahmin edilen fiyatlar
+- Trend analizi
+
+## 🔧 Yapılandırma
+
+### Veritabanı Bağlantısı
+
+`WebApplication/appsettings.json` dosyasında veritabanı bağlantı string'ini güncelleyin:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SERVER;Database=trendyol;Trusted_Connection=True;"
+  }
+}
+```
+
+### Scraping Ayarları
+
+Her scraping scriptinde veritabanı bağlantı bilgilerini güncelleyin:
+
+```python
+conn = pyodbc.connect(
+    "Driver={SQL Server};"
+    "Server=YOUR_SERVER;"
+    "Database=Proje;"
+    "Trusted_Connection=yes;"
+)
+```
+
+## 🤝 Katkıda Bulunma
+
+1. Fork edin
+2. Feature branch oluşturun (`git checkout -b feature/AmazingFeature`)
+3. Commit edin (`git commit -m 'Add some AmazingFeature'`)
+4. Branch'inizi push edin (`git push origin feature/AmazingFeature`)
+5. Pull Request açın
+
+## 📝 Lisans
+
+Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için `LICENSE` dosyasına bakın.
+
+## 👨‍💻 Geliştirici
+
+- **Adınız**: [GitHub Profiliniz](https://github.com/kullaniciadi)
+
+## 🙏 Teşekkürler
+
+- Selenium topluluğu
+- ASP.NET Core ekibi
+- Python veri bilimi topluluğu
+
+---
+
+⭐ Bu projeyi beğendiyseniz yıldız vermeyi unutmayın!
+
