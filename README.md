@@ -170,21 +170,61 @@ python main.py
 
 ## 📸 Ekran Görüntüleri
 
-UI tasarım görselleri için `Documentation/UI_Design/` klasörüne bakın.
+### Ana Sayfa ve Kategoriler
 
-### Ana Sayfa
-- Ürün listesi ve filtreleme seçenekleri
-- Fiyat karşılaştırması
+![Header Kısmındaki Bölümler](Documentation/UI_Design/header%20kısmındaki%20bölümler.png)
+*Ana sayfa header ve navigasyon menüsü*
 
-### Ürün Detay
-- Detaylı ürün bilgileri
-- Farklı sitelerdeki fiyatlar
-- Stok durumu
+![Kategoriler Listesi](Documentation/UI_Design/kategoriler%20listesi.png)
+*Ürün kategorileri (iPhone, Android, Laptop, Tablet)*
 
-### Fiyat Tahmini
-- Geçmiş fiyat grafiği
-- Tahmin edilen fiyatlar
-- Trend analizi
+### Ürün Kartı ve Filtreleme
+
+![Ürün Kartı](Documentation/UI_Design/ürün%20kart.png)
+*Ürün kartı tasarımı*
+
+![Marka Filtre](Documentation/UI_Design/marka%20filtre.png)
+*Marka filtreleme seçenekleri*
+
+![Model Filtre](Documentation/UI_Design/model%20filtre.png)
+*Model filtreleme*
+
+![Depolama Filtre](Documentation/UI_Design/depolama%20filtre.png)
+*Depolama kapasitesi filtreleme*
+
+![Mağaza Filtre](Documentation/UI_Design/mağaza%20filtre.png)
+*Mağaza filtreleme seçenekleri*
+
+![Fiyat Aralığı](Documentation/UI_Design/fiyat%20aralığı.png)
+*Fiyat aralığı filtreleme*
+
+### Ürün Arama Sonrası
+
+![Ürün Arama Sonrası - Marka](Documentation/UI_Design/ürün%20aratıldıktan%20sonra/marka%20filtre.png)
+*Ürün arama sonrası marka filtreleri*
+
+![Ürün Arama Sonrası - Model](Documentation/UI_Design/ürün%20aratıldıktan%20sonra/model%20filtre.png)
+*Ürün arama sonrası model filtreleri*
+
+![Ürün Arama Sonrası - Depolama](Documentation/UI_Design/ürün%20aratıldıktan%20sonra/depolama%20filtre.png)
+*Ürün arama sonrası depolama filtreleri*
+
+![Ürün Arama Sonrası - Mağaza](Documentation/UI_Design/ürün%20aratıldıktan%20sonra/mağaza%20filtre.png)
+*Ürün arama sonrası mağaza filtreleri*
+
+![Ürün Arama Sonrası - Fiyat](Documentation/UI_Design/ürün%20aratıldıktan%20sonra/fiyat%20aralığı.png)
+*Ürün arama sonrası fiyat filtreleri*
+
+### Ürün Detay Sayfası
+
+![Ürün Bilgileri](Documentation/UI_Design/ürün%20kartına%20basıldıktan%20sonra/ürün%20bilgileri.png)
+*Detaylı ürün bilgileri*
+
+![En Uygun Fiyatlar](Documentation/UI_Design/ürün%20kartına%20basıldıktan%20sonra/en%20uygundan%20pahalıya%205%20mağaza.png)
+*Farklı sitelerdeki fiyat karşılaştırması*
+
+![Fiyat Tahmin Tablosu](Documentation/UI_Design/ürün%20kartına%20basıldıktan%20sonra/fiyat%20tahmin%20tablosu%20ve%20buna%20bağlı%20işlemler.png)
+*Fiyat tahmin grafiği ve analiz*
 
 ## 🔧 Yapılandırma
 
@@ -212,14 +252,6 @@ conn = pyodbc.connect(
     "Trusted_Connection=yes;"
 )
 ```
-
-## 🤝 Katkıda Bulunma
-
-1. Fork edin
-2. Feature branch oluşturun (`git checkout -b feature/AmazingFeature`)
-3. Commit edin (`git commit -m 'Add some AmazingFeature'`)
-4. Branch'inizi push edin (`git push origin feature/AmazingFeature`)
-5. Pull Request açın
 
 ## 📝 Lisans
 
