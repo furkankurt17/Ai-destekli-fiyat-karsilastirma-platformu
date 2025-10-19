@@ -227,7 +227,7 @@ Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için `LICENSE` dosy
 
 ## 👨‍💻 Geliştirici
 
-- **Adınız**: [GitHub Profiliniz](https://github.com/kullaniciadi)
+- **Celil Furkan KURT** - [GitHub Profili](https://github.com/furkankurt17)
 
 ## 🙏 Teşekkürler
 
